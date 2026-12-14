@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azure OpenAI example</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#222}
+input,textarea,button{font:inherit;width:100%;box-sizing:border-box;margin:.25rem 0;padding:.5rem}
+button{width:auto;cursor:pointer}
+pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem;border-radius:6px;min-height:4rem}
+</style></head><body>
+<h1>Azure OpenAI example</h1>
+<label>Access token (ACCESS_TOKEN)<input id="token" type="password" autocomplete="off"></label>
+<label>Message<textarea id="prompt" rows="4">Say hello in one short sentence.</textarea></label>
+<button id="go">Send</button>
+<pre id="out"></pre>
+<script>
+const $ = (id) => document.getElementById(id);
+$('go').onclick = async () => {
+  $('out').textContent = '';
+  const r = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + $('token').value },
+    body: JSON.stringify({ prompt: $('prompt').value, stream: true }),
+  });
+  if (!r.ok) { $('out').textContent = (await r.json()).error; return; }
+  if ((r.headers.get('content-type') || '').includes('json')) { $('out').textContent = (await r.json()).text; return; }
+  const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i; while ((i = buf.indexOf('\n\n')) >= 0) {
+      const line = buf.slice(0, i).replace(/^data: /, ''); buf = buf.slice(i + 2);
+      try { const p = JSON.parse(line); if (p.text) $('out').textContent += p.text; if (p.error) $('out').textContent += '\n' + p.error; } catch {}
+    }
+  }
+};
+</script></body></html>

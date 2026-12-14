@@ -1,0 +1,70 @@
+{
+  "name": "Azure OpenAI chat with deployment routing and fallback",
+  "description": "Chat on Azure OpenAI (Microsoft Foundry) v1 API: route by tier to a deployment, fall back to a backup. Node.js, no dependencies.",
+  "runtime": "node",
+  "size": "small",
+  "database": false,
+  "mail": false,
+  "category": "AI agents",
+  "author": "mhemrwq7",
+  "env": [
+    {
+      "name": "FOUNDRY_ENDPOINT",
+      "description": "Your Foundry or Azure OpenAI resource address, e.g. https://YOUR-RESOURCE-NAME.openai.azure.com. Azure portal > your resource > Keys and Endpoint.",
+      "secret": false
+    },
+    {
+      "name": "FOUNDRY_API_KEY",
+      "description": "One of the two keys of that resource. Azure portal > your resource > Keys and Endpoint.",
+      "secret": true
+    },
+    {
+      "name": "FOUNDRY_MODEL_FAST",
+      "description": "The name of your cheap deployment in Foundry (the deployment name, not the model name).",
+      "secret": false
+    },
+    {
+      "name": "FOUNDRY_MODEL_STRONG",
+      "description": "Optional. The name of your stronger deployment. Empty: the fast one is used.",
+      "secret": false
+    },
+    {
+      "name": "FOUNDRY_FALLBACK_MODELS",
+      "description": "Optional. Comma-separated backup deployment names, tried in order when a deployment fails.",
+      "secret": false
+    },
+    {
+      "name": "ACCESS_TOKEN",
+      "description": "Made for you at the deploy: a random token that protects POST /api/chat. Send it as Authorization: Bearer <token>. Keep it private.",
+      "secret": true,
+      "generate": true
+    },
+    {
+      "name": "SYSTEM_PROMPT",
+      "description": "Optional. Instructions sent with every request, e.g. You answer in one short paragraph.",
+      "secret": false
+    }
+  ],
+  "asks": [
+    "Set my Foundry endpoint and key and deploy this",
+    "Add a backup deployment to the fallback list",
+    "Why did my last request fall back?"
+  ],
+  "seo": {
+    "audience_problem": "For teams that pay for AI with Azure credits or need their data in an Azure region. A small Node.js service on the Azure OpenAI v1 API that picks a cheap or a strong deployment per request and falls back to a backup when one is rate limited.",
+    "use_cases": [
+      "Screen many items with a cheap deployment and score the best with a strong one",
+      "Keep answering when one deployment hits its quota",
+      "Put Azure OpenAI behind a protected endpoint for other apps",
+      "Spend Azure startup credits on your own product features"
+    ],
+    "search_phrases": [
+      "azure openai node example",
+      "azure openai fallback deployment",
+      "microsoft foundry chat completions",
+      "azure openai v1 api",
+      "azure openai 429 fallback"
+    ],
+    "limitations": "Chat completions only, one answer per request, no streaming in this example. Key authentication; Microsoft Entra ID is not included."
+  }
+}

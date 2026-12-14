@@ -1,0 +1,19 @@
+{
+  "slug": "azure-openai",
+  "name": "Azure OpenAI chat with deployment routing and fallback",
+  "category": "ai",
+  "summary": "Chat on Azure OpenAI (Microsoft Foundry) v1 API: route by tier to a deployment, fall back to a backup. Node.js, no dependencies.",
+  "usedIn": [
+    "NorTender"
+  ],
+  "language": "Node.js",
+  "needs": [
+    "FOUNDRY_ENDPOINT",
+    "FOUNDRY_API_KEY",
+    "FOUNDRY_MODEL_FAST",
+    "FOUNDRY_MODEL_STRONG",
+    "FOUNDRY_FALLBACK_MODELS",
+    "ACCESS_TOKEN"
+  ],
+  "deployable": true
+}
