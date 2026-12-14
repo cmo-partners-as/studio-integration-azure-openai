@@ -71,4 +71,4 @@ This is a web app with a `cmo-studio.json`, so it can be deployed from its repos
 
 ## Credit
 
-Built by CMO Partners. **Used in:** NorTender. Resource and deployment names here are placeholders.
+Built by CMO Partners. **Used in:** [NorTender](https://nortender.no/). Resource and deployment names here are placeholders.
